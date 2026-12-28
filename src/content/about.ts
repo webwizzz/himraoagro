@@ -39,48 +39,52 @@ export const values = {
 
 type Profile = { name: string; role: string; body: string[] };
 
-export const directors: {
+/**
+ * Mrs. Sunita Rao is the only director. Her husband helps on the farm and holds
+ * no post in the company, so never give him a title, a role or a department.
+ */
+export const director: {
   label: string;
   title: string;
-  names: string;
+  name: string;
   role: string;
   intro: string;
   profiles: Profile[];
-  together: string[];
+  journey: string[];
   closing: string;
   /** Save the portrait in src/assets/images, add it to images.ts and set it here. */
   portrait: (typeof photos)[keyof typeof photos] | null;
 } = {
-  label: "Our directors",
-  title: "The people behind the farm.",
-  names: "Colonel Jagdish Kumar (Retd.) & Mrs. Sunita Rao",
-  role: `Directors, ${site.legalName}`,
+  label: "Our director",
+  title: "The family behind the farm.",
+  name: "Mrs. Sunita Rao",
+  role: `Director, ${site.legalName}`,
   intro:
-    "The story of Himrao Agro International is rooted in the agricultural heartland of Sri Ganganagar, Rajasthan, and the shared vision of Colonel Jagdish Kumar and his wife, Mrs. Sunita Rao.",
+    "The story of Himrao Agro International is rooted in the agricultural heartland of Sri Ganganagar, Rajasthan, and in the vision of its Director, Mrs. Sunita Rao.",
   profiles: [
     {
-      name: "Colonel Jagdish Kumar (Retd.)",
-      role: "Marketing, branding and business development",
+      name: "Mrs. Sunita Rao",
+      role: "Director",
       body: [
-        "Hailing from a farming family in Village Fatuhi, Sri Ganganagar, Colonel Jagdish Kumar has deep agricultural roots. After completing his schooling at Sainik School, Chittorgarh, and graduating from University Maharaja’s College, Jaipur, he joined the Indian Army and went on to serve the nation with honour and distinction for 31 years.",
-        "Following his retirement, he returned to his roots in Sri Ganganagar, choosing farming as his second career. A passionate Kinnow grower, he owns and manages Kinnow orchards in the district, combining his family’s agricultural heritage with his own vision for modern and organised farming.",
-        "His military experience instilled in him the values of discipline, leadership, planning and commitment—qualities that he now brings to his agricultural enterprise. At Himrao Agro International, he leads marketing, branding, business development and market expansion, building relationships with wholesale mandis, institutional buyers and customers across India. His vision is to take the finest produce from their orchards to wider markets under the brand Colonel’s Kinnow.",
+        "As Director, Mrs. Sunita Rao leads the company. She oversees the orchard management and the entire post-harvest journey of the produce. From harvesting and sorting to quality inspection, grading, packaging and transportation, she ensures that every stage is carefully managed and that the Kinnows retain their quality and freshness until they reach the market.",
+        "Under her direction, the company builds relationships with wholesale mandis, institutional buyers and customers across India. Her vision is to take the finest produce from the orchards to wider markets under the brand Colonel’s Kinnow.",
       ],
     },
     {
-      name: "Mrs. Sunita Rao",
-      role: "Orchard management and post-harvest",
+      name: "Colonel Jagdish Kumar (Retd.)",
+      role: "Retired Army officer and husband of Mrs. Sunita Rao",
       body: [
-        "Working alongside him, Mrs. Sunita Rao plays an equally important role in shaping the company’s operations. As Director, she oversees the orchard management and the entire post-harvest journey of the produce. From harvesting and sorting to quality inspection, grading, packaging and transportation, she ensures that every stage is carefully managed and that the Kinnows retain their quality and freshness until they reach the market.",
+        "Hailing from a farming family in Village Fatuhi, Sri Ganganagar, Colonel Jagdish Kumar has deep agricultural roots. After completing his schooling at Sainik School, Chittorgarh, and graduating from University Maharaja’s College, Jaipur, he joined the Indian Army and went on to serve the nation with honour and distinction for 31 years.",
+        "Following his retirement, he returned to his roots in Sri Ganganagar. Passionate about growing Kinnow, he supports his wife by helping on the farm, where he brings his family’s agricultural heritage and the discipline, planning and commitment of his years in the Army.",
       ],
     },
   ],
-  together: [
-    "Together, they bring two complementary strengths to the business. While Colonel Jagdish Kumar focuses on creating market opportunities and building the brand, Mrs. Sunita Rao ensures that the produce leaving their orchards meets the standards and expectations of buyers.",
-    "Their partnership brings together the entire journey of agricultural produce—from nurturing the trees and harvesting the fruit to preparing, packaging and delivering it to markets across India.",
+  journey: [
+    "Mrs. Sunita Rao ensures that the produce leaving the orchards meets the standards and expectations of buyers.",
+    "Her work brings together the entire journey of agricultural produce—from nurturing the trees and harvesting the fruit to preparing, packaging and delivering it to markets across India.",
   ],
   closing:
-    "With deep roots in the farming community of Sri Ganganagar and a shared commitment to quality, integrity and customer trust, they are building Himrao Agro International into a progressive agricultural enterprise.",
+    "With deep roots in the farming community of Sri Ganganagar and a commitment to quality, integrity and customer trust, she is building Himrao Agro International into a progressive agricultural enterprise.",
   portrait: null,
 };
 
