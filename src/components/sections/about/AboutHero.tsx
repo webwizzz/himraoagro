@@ -4,8 +4,8 @@ import { aboutHero } from "@/content/about";
 export function AboutHero() {
   return (
     <section className="pt-32 sm:pt-40">
-      <div className="shell">
-        <p className="settle flex items-center gap-2.5 text-lg font-semibold text-leaf-700">
+      <div className="shell max-md:text-center">
+        <p className="settle flex items-center gap-2.5 text-lg font-semibold text-leaf-700 max-md:justify-center">
           <span aria-hidden className="size-2.5 rounded-full bg-kinnow" />
           {aboutHero.label}
         </p>
@@ -17,7 +17,7 @@ export function AboutHero() {
               </span>
             ))}
           </h1>
-          <p className="settle max-w-[44ch] text-lead text-leaf-950/80 lg:col-span-3">
+          <p className="settle max-w-[44ch] text-lead text-leaf-950/80 max-md:mx-auto max-md:text-balance lg:col-span-3">
             {aboutHero.body}
           </p>
         </div>

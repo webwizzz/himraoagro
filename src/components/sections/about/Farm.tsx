@@ -15,7 +15,7 @@ export function Farm() {
         />
         <dl className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {farm.facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-2">
+            <div key={fact.label} className="phone-center flex flex-col gap-2">
               <dt className="text-lg text-leaf-200">{fact.label}</dt>
               <dd className="text-2xl leading-tight font-bold tracking-tight">
                 <FactText value={fact.value} />

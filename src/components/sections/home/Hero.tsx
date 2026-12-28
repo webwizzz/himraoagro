@@ -161,7 +161,7 @@ export function Hero() {
         </div>
 
         <div className="hero-actions absolute inset-x-0 bottom-0 bg-linear-to-t from-leaf-950/85 via-leaf-950/65 to-transparent pt-28 pb-8 text-paper sm:pb-10">
-          <div className="shell flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="shell phone-center flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <p className="settle max-w-[46ch] text-lead font-medium max-sm:text-base short:text-base">
               {hero.body}
             </p>
@@ -179,14 +179,14 @@ export function Hero() {
 
         <div className="hero-statement invisible absolute inset-0 motion-reduce:hidden">
           <div className="shell flex h-full items-end pb-[9svh] lg:items-center lg:pb-0">
-            <Statement className="lg:w-[48%]" />
+            <Statement className="w-full lg:w-[48%]" />
           </div>
         </div>
       </div>
 
       <div className="hidden motion-reduce:block">
         <div className="shell pt-20">
-          <Statement className="max-w-[24ch]" />
+          <Statement className="max-w-4xl max-md:mx-auto" />
         </div>
       </div>
     </section>
@@ -195,7 +195,7 @@ export function Hero() {
 
 function Statement({ className }: { className: string }) {
   return (
-    <div className={className}>
+    <div className={`${className} phone-center`}>
       <p className="text-[clamp(2rem,1.2rem+3.3vw,4.25rem)] leading-none type-display">
         {hero.statement.split(" ").map((word, index) => (
           <span key={index} className="inline-block whitespace-pre">

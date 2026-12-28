@@ -73,7 +73,7 @@ export function Brand() {
                 sizes="(min-width: 64rem) 34rem, 78vw"
               />
             </div>
-            <div className="lg:col-span-6">
+            <div className="phone-center lg:col-span-6">
               <p className="flex items-center gap-2.5 text-lg font-semibold text-sun">
                 <span aria-hidden className="size-2.5 rounded-full bg-sun" />
                 {brand.label}

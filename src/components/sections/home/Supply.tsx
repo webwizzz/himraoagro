@@ -48,18 +48,18 @@ export function Supply() {
                     aria-expanded={current}
                     onClick={() => setActive(index)}
                     onPointerEnter={(event) => event.pointerType === "mouse" && setActive(index)}
-                    className="block w-full py-5 text-left lg:py-7"
+                    className="block w-full py-5 text-left max-md:text-center lg:py-7"
                   >
                     <span
                       className={cn(
-                        "flex items-center gap-4 text-[clamp(1.75rem,1.2rem+2.2vw,3.25rem)] leading-none type-display transition-colors duration-300",
+                        "flex items-center gap-4 text-[clamp(1.75rem,1.2rem+2.2vw,3.25rem)] leading-none type-display transition-colors duration-300 max-md:justify-center",
                         current ? "text-paper" : "text-paper/60",
                       )}
                     >
                       <span
                         aria-hidden
                         className={cn(
-                          "size-[0.55em] shrink-0 rounded-full bg-kinnow transition-[margin,scale] duration-500 ease-settle",
+                          "size-[0.55em] shrink-0 rounded-full bg-kinnow transition-[margin,scale] duration-500 ease-settle max-md:hidden",
                           current ? "scale-100" : "-ml-[calc(0.55em+1rem)] scale-0",
                         )}
                       />
@@ -72,7 +72,7 @@ export function Supply() {
                       )}
                     >
                       <span className="overflow-hidden text-lead text-leaf-200">
-                        <span className="block max-w-[44ch] pt-3">{buyer.body}</span>
+                        <span className="block max-w-[44ch] pt-3 max-md:mx-auto">{buyer.body}</span>
                       </span>
                     </span>
                   </button>
@@ -89,7 +89,7 @@ export function Supply() {
             listClassName="sm:grid-cols-2"
             className="lg:col-span-7"
           />
-          <div className="lg:col-span-5 lg:justify-self-end">
+          <div className="phone-center lg:col-span-5 lg:justify-self-end">
             <p className="max-w-[32ch] text-lead text-leaf-200">{supply.note}</p>
             <ButtonLink href="/contact?buyer=wholesaler" className="mt-6">
               {supply.cta}

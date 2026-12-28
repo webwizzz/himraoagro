@@ -12,8 +12,13 @@ type Props = {
 export function Points({ title, items, listClassName, className }: Props) {
   return (
     <div className={className}>
-      <p className="text-lead font-semibold">{title}</p>
-      <ul className={cn("mt-4 grid gap-x-8 gap-y-2.5 text-lg", listClassName)}>
+      <p className="text-lead font-semibold max-md:text-center">{title}</p>
+      <ul
+        className={cn(
+          "mt-4 grid gap-x-8 gap-y-2.5 text-lg max-md:mx-auto max-md:w-fit",
+          listClassName,
+        )}
+      >
         {items.map((item) => (
           <li key={item} className="flex gap-3">
             <span aria-hidden className="mt-[0.5em] size-2 shrink-0 rounded-full bg-kinnow" />

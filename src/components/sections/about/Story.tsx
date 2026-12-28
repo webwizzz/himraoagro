@@ -13,7 +13,7 @@ export function Story() {
           <SectionHeading label={story.label} title={story.title} />
           <ScrollWords
             text={story.lead}
-            className="mt-8 max-w-[28ch] text-statement font-semibold tracking-[-0.02em]"
+            className="mt-8 max-w-[28ch] text-statement font-semibold tracking-[-0.02em] max-md:mx-auto max-md:text-center"
           />
         </div>
         <RevealPhoto
@@ -26,7 +26,7 @@ export function Story() {
           sizes="(min-width: 64rem) 55vw, 92vw"
           className="aspect-3/2 lg:col-span-7"
         />
-        <div className="grid content-end gap-5 text-lead text-leaf-950/80 lg:col-span-5">
+        <div className="phone-center grid content-end gap-5 text-lead text-leaf-950/80 lg:col-span-5">
           {story.body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

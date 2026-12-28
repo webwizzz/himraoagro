@@ -74,6 +74,21 @@
   padding-block: clamp(5rem, 11vw, 10rem);
 }
 
+/*
+ * On phones, centres the text, buttons and pictures directly inside. Meant for
+ * headings and short copy: lists, forms and long reading stay left aligned.
+ */
+@utility phone-center {
+  @media (width < 48rem) {
+    text-align: center;
+    & > * {
+      margin-inline: auto;
+      justify-content: center;
+      text-wrap: balance;
+    }
+  }
+}
+
 /* Display type uses the wide cut of the typeface, close to the logo's lettering. */
 @utility type-display {
   font-weight: 700;

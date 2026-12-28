@@ -25,7 +25,7 @@ export function ContactScene({ children }: { children: ReactNode }) {
   return (
     <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-5">
-        <div className="lg:sticky lg:top-28">
+        <div className="phone-center lg:sticky lg:top-28">
           {children}
           <KinnowSequence
             ref={kinnow}
