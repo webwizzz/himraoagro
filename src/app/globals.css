@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
+@theme {
+  --color-fog: #d3ddd8;
+  --color-frost: #e8eeea;
+  --color-leaf: #0e2417;
+  --color-ink: #10281b;
+  --color-kinnow: #ff8a12;
+  --color-rind: #f56a00;
+  --color-pulp: #ffc35a;
+  --color-pith: #fff1d8;
+
+  --font-display: var(--font-anybody), "Arial Black", sans-serif;
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+
+  --text-lede: clamp(1.25rem, 0.95rem + 1.1vw, 1.875rem);
+  --text-lede--line-height: 1.32;
+  --text-title: clamp(2.5rem, 1.2rem + 5vw, 6.25rem);
+  --text-title--line-height: 0.96;
+  --text-title--letter-spacing: -0.025em;
+
+  --ease-juice: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Written every frame by the stage director */
+  --page: #d3ddd8;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  background: var(--page);
+  color: var(--color-ink);
+  scrollbar-color: var(--color-ink) transparent;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+::selection {
+  background: var(--color-kinnow);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+
+/* Anybody stretches from 50 to 150. Animate --wdth to squash or swell a word. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wdth, 100);
+  text-wrap: balance;
+}
+
+/*
+ * Stage layering. The canvas is fixed at z 5. Anything on `stage-behind` is
+ * hidden by the fruit, anything on `stage-front` sits over it. Sections
+ * themselves must not create a stacking context or this stops working.
+ */
+@utility stage-behind {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+@utility stage-front {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  & > * > * {
+    pointer-events: auto;
+  }
+}
+@utility stage-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+/* Header follows the page's light or dark tone */
+html {
+  --header-ink: var(--color-ink);
+}
+html[data-tone="dark"] {
+  --header-ink: var(--color-frost);
+}
+
+/* Text that gets split and revealed stays hidden until its script takes over.
+   The animation is a failsafe: if the script never runs, the text still shows. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    visibility: hidden;
+    animation: reveal-failsafe 0s 4s forwards;
+  }
+}
+@keyframes reveal-failsafe {
+  to {
+    visibility: visible;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* A photograph of the same fruit, for when the 3D one is late or cannot run.
+   The fruit in it is as wide as the element, its leaves reach past the edges. */
+.fruit-fallback::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: url("/models/kinnow-photo.webp") center / contain no-repeat;
+  transition: opacity 0.6s;
+}
+html[data-stage="on"] .fruit-fallback::before {
+  opacity: 0;
+}
+@media (scripting: enabled) {
+  html:not([data-stage]) .fruit-fallback::before {
+    opacity: 0;
+    animation: photo-failsafe 0s 4s forwards;
+  }
+}
+@keyframes photo-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Rings under the map pin on the About page */
+@keyframes ripple {
+  from {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
 }
