@@ -17,7 +17,7 @@ export const story = {
     "From cultivation and harvesting to grading, packaging and transportation, we remain closely involved in the journey of our produce.",
     "Today the fruit travels to wholesale mandis, distributors and institutional buyers, and carries our own label, Colonel’s Kinnow.",
   ],
-  photos: [photos.fruitDew, photos.orchardFloor],
+  photos: [photos.farmRows, photos.orchardFloor],
 } as const;
 
 export const values = {
@@ -37,7 +37,12 @@ export const values = {
   ],
 } as const;
 
-type Profile = { name: string; role: string; body: string[] };
+type Profile = {
+  name: string;
+  role: string;
+  body: string[];
+  photo?: (typeof photos)[keyof typeof photos];
+};
 
 /**
  * Mrs. Sunita Rao is the only director. Her husband helps on the farm and holds
@@ -72,6 +77,7 @@ export const director: {
     {
       name: "Colonel Jagdish Kumar Rao (Retd.)",
       role: "Indian Army veteran and husband of Mrs. Sunita Rao",
+      photo: photos.colonelOrchard,
       body: [
         "An Indian Army veteran and a farmer by heritage, Colonel Jagdish Kumar Rao comes from a farming family in Village Fatuhi, Sri Ganganagar. After completing his schooling at Sainik School, Chittorgarh, and graduating from University Maharaja’s College, Jaipur, he joined the Indian Army and went on to serve the nation with honour and distinction for 31 years.",
         "Following his retirement, he returned to his roots in Sri Ganganagar. He supports his wife by helping on the farm, where he brings discipline and a commitment to excellence.",

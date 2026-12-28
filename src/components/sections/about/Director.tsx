@@ -47,6 +47,13 @@ export function Director() {
                   {person.name}
                 </h3>
                 <p className="mt-3 max-w-[30ch] text-lg text-leaf-700">{person.role}</p>
+                {person.photo && (
+                  <RevealPhoto
+                    photo={person.photo}
+                    sizes="(min-width: 40rem) 24rem, 92vw"
+                    className="mt-8 aspect-4/5 max-w-sm"
+                  />
+                )}
               </div>
               <Paragraphs items={person.body} className="lg:col-span-6 lg:col-start-7" />
             </article>

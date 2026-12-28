@@ -30,7 +30,7 @@ export const orchards = {
     {
       title: "Quality cultivation",
       body: "Careful orchard management and responsible agricultural practices to nurture healthy trees and quality produce.",
-      photo: photos.branchTall,
+      photo: photos.farmTree,
     },
     {
       title: "Careful harvesting",
