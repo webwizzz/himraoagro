@@ -15,7 +15,7 @@ export function Values() {
           {values.items.map((item) => (
             <div
               key={item.title}
-              className="phone-center grid gap-1 border-t-2 border-leaf-950/20 py-6 last:border-b-2 md:grid-cols-[1fr_1.2fr] md:items-baseline md:gap-6"
+              className="grid gap-1 border-t-2 border-leaf-950/20 py-6 last:border-b-2 md:grid-cols-[1fr_1.2fr] md:items-baseline md:gap-6"
             >
               <dt className="text-3xl leading-tight type-display sm:text-4xl">{item.title}</dt>
               <dd className="text-lead">{item.body}</dd>

@@ -13,9 +13,9 @@ export function Farm() {
           sizes="(min-width: 90rem) 82rem, 92vw"
           className="mt-12 aspect-4/3 sm:aspect-video lg:mt-16 lg:aspect-[2.1]"
         />
-        <dl className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 lg:mt-14 lg:grid-cols-4">
           {farm.facts.map((fact) => (
-            <div key={fact.label} className="phone-center flex flex-col gap-2">
+            <div key={fact.label} className="flex flex-col gap-2">
               <dt className="text-lg text-leaf-200">{fact.label}</dt>
               <dd className="text-2xl leading-tight font-bold tracking-tight">
                 <FactText value={fact.value} />

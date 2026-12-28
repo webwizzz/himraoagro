@@ -90,7 +90,7 @@ export function Brand() {
               <Points
                 title={brand.values.title}
                 items={brand.values.items}
-                listClassName="sm:grid-cols-2"
+                listClassName="max-md:mx-auto max-md:w-fit sm:grid-cols-2"
                 className="mt-8 [&_li>span]:bg-sun"
               />
               <ButtonLink href="/contact" tone="paper" className="mt-9">

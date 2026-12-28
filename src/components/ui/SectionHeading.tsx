@@ -14,7 +14,7 @@ type Props = {
 /** The opening of every section: small heading, title, then the text. */
 export function SectionHeading({ label, title, body = [], className, inverted }: Props) {
   return (
-    <div className={cn("phone-center flex flex-col items-start", className)}>
+    <div className={cn("flex flex-col items-start", className)}>
       <p
         className={cn(
           "flex items-center gap-2.5 text-lg font-semibold",

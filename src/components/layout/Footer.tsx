@@ -12,13 +12,13 @@ export function Footer() {
       <div className="shell pt-20 pb-10 sm:pt-28">
         <RevealText
           as="p"
-          className="max-w-[15ch] text-display type-display max-md:mx-auto max-md:max-w-[17ch] max-md:text-center max-md:text-title"
+          className="max-w-[15ch] text-display type-display max-md:max-w-[17ch] max-md:text-title"
         >
           {site.motto}
         </RevealText>
 
         <div className="mt-16 grid gap-12 sm:mt-24 lg:grid-cols-12 lg:items-end">
-          <div className="flex items-center gap-6 max-md:justify-center lg:col-span-6">
+          <div className="flex items-center gap-6 lg:col-span-6">
             <Image
               src={logo}
               alt={`${site.legalName} logo`}
@@ -34,7 +34,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2">
-            <ul className="max-md:flex max-md:justify-center max-md:gap-8">
+            <ul className="max-md:flex max-md:gap-8">
               {nav.map(({ href, label }) => (
                 <li key={href}>
                   <Link
@@ -48,7 +48,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <address className="grid gap-2.5 text-lg not-italic max-md:text-center lg:col-span-4">
+          <address className="grid gap-2.5 text-lg not-italic lg:col-span-4">
             <span>{site.region}</span>
             <span>
               <FactText value={contact.phone} />
@@ -59,7 +59,7 @@ export function Footer() {
           </address>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-paper/15 pt-6 text-leaf-200 max-md:text-center md:flex-row md:justify-between">
+        <div className="mt-14 flex flex-col gap-2 border-t border-paper/15 pt-6 text-leaf-200 md:flex-row md:justify-between">
           <p>© {site.legalName}</p>
           <p>
             {site.brand}. {site.brandMotto}

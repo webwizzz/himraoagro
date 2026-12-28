@@ -8,9 +8,9 @@ export function Location() {
   return (
     <section className="section-space">
       <div className="shell grid gap-12 lg:grid-cols-12 lg:items-center">
-        <div className="phone-center lg:col-span-5">
+        <div className="lg:col-span-5">
           <SectionHeading label={location.label} title={location.title} body={location.body} />
-          <address className="mt-8 grid justify-items-start gap-2 text-lead not-italic max-md:justify-items-center">
+          <address className="mt-8 grid justify-items-start gap-2 text-lead not-italic">
             <strong>{site.region}</strong>
             <FactText value={contact.address} />
           </address>

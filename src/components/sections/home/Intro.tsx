@@ -21,7 +21,7 @@ export function Intro() {
           <Image
             src={logo}
             alt={`${site.legalName} logo`}
-            className="h-auto w-44 max-md:mx-auto sm:w-56 lg:col-span-4 lg:w-full lg:max-w-72 lg:justify-self-end"
+            className="h-auto w-44 sm:w-56 lg:col-span-4 lg:w-full lg:max-w-72 lg:justify-self-end"
             sizes="(min-width: 64rem) 288px, 224px"
           />
         </div>
@@ -33,9 +33,9 @@ export function Intro() {
         <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
           <ScrollWords
             text={intro.statement}
-            className="max-w-[30ch] text-statement font-semibold tracking-[-0.02em] max-md:mx-auto max-md:text-center lg:col-span-7"
+            className="max-w-[30ch] text-statement font-semibold tracking-[-0.02em] lg:col-span-7"
           />
-          <div className="phone-center lg:col-span-4 lg:col-start-9">
+          <div className="lg:col-span-4 lg:col-start-9">
             <p className="text-lead text-leaf-700">{intro.promise.label}</p>
             <p className="mt-2 max-w-[20ch] text-2xl leading-tight font-bold tracking-tight">
               {intro.promise.text}

@@ -20,6 +20,29 @@ const { dawnField } = photos;
 /** Asks for less than the frame's true width. The photo is soft fog, so nobody can tell. */
 const dawnSizes = "(min-width: 64rem) 110vw, 90vh";
 
+/** Where the kinnow sits inside its square frames, as shares of the frame's width. */
+const ART = { height: 0.67, width: 0.81, centreX: 0.525, centreY: 0.435 };
+
+/** Below desktop: the place and size that fill the space above the words. */
+function restAboveWords(stage: HTMLElement) {
+  const fruit = stage.querySelector<HTMLElement>(".hero-fruit")!;
+  const words = stage.querySelector<HTMLElement>(".hero-words")!;
+  const size = fruit.offsetWidth;
+  const margin = Math.max(16, stage.clientHeight * 0.03);
+  const space = words.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+  const scale = Math.min(
+    (space - margin * 2) / (size * ART.height),
+    (stage.clientWidth - 16) / (size * ART.width),
+    1.2,
+  );
+  return {
+    x: (0.5 - ART.centreX) * size * scale,
+    // offsetTop is the frame's centre, because the frame is pulled up by half its height.
+    y: space / 2 - fruit.offsetTop + (0.5 - ART.centreY) * size * scale,
+    scale,
+  };
+}
+
 export function Hero() {
   const section = useRef<HTMLElement>(null);
   const kinnow = useRef<KinnowHandle>(null);
@@ -31,10 +54,25 @@ export function Hero() {
         // Without motion the scene stays on its first frame.
         if (!conditions?.motion) return;
         const { desktop } = conditions;
-        const turn = { progress: 0 };
+        const stage = section.current!.querySelector<HTMLElement>(".hero-stage")!;
+        const risen = () => -stage.clientHeight * 0.24;
+        const rest = () =>
+          desktop
+            ? { x: stage.clientWidth * 0.23, y: -stage.clientHeight * 0.2, scale: 1.2 }
+            : restAboveWords(stage);
+        // On phones the words sit under the fruit, so they wait until it has moved clear.
+        const move = desktop ? { at: 0.45, duration: 0.4 } : { at: 0.4, duration: 0.2 };
+        const wordsAt = desktop ? 0.5 : 0.6;
 
+        // Said outright, because GSAP only recognises the centring in the class names
+        // when the sizes happen to round evenly. At 390px wide, they do not.
+        gsap.set(".hero-fruit", { xPercent: -50, yPercent: -50, x: 0, y: 0 });
         // Hidden up front, so no word can show before its turn.
         gsap.set(".hero-statement span", { opacity: 0, y: 24 });
+
+        // The fruit turns through the whole scene. Also set on refresh, so a page
+        // reloaded part way down shows the right side of it.
+        const turn = ({ progress }: { progress: number }) => kinnow.current?.setProgress(progress);
 
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
@@ -44,28 +82,19 @@ export function Hero() {
             end: "bottom bottom",
             scrub: true,
             invalidateOnRefresh: true,
+            onUpdate: turn,
+            onRefresh: turn,
           },
         });
 
+        // Both moves state where they start, so measuring the page again part way
+        // through a scroll cannot change it.
         timeline
-          // The fruit turns through the whole scene.
-          .to(
-            turn,
-            {
-              progress: 1,
-              duration: 0.9,
-              onUpdate: () => kinnow.current?.setProgress(turn.progress),
-            },
-            0,
-          )
           // Sunrise: up from behind the field.
-          .to(
+          .fromTo(
             ".hero-fruit",
-            {
-              y: () => -window.innerHeight * 0.24,
-              duration: 0.45,
-              ease: "sine.out",
-            },
+            { x: 0, y: 0, scale: 1 },
+            { y: risen, duration: move.at, ease: "sine.out" },
             0,
           )
           .to(".hero-title", { yPercent: -40, autoAlpha: 0, duration: 0.26, ease: "sine.in" }, 0.08)
@@ -73,25 +102,20 @@ export function Hero() {
           // Fog rolls in over the field and becomes the page.
           .to(".hero-fog", { opacity: 1, duration: 0.3 }, 0.32)
           .to(".hero-field", { opacity: 0, duration: 0.22 }, 0.3)
-          .to(
+          .fromTo(
             ".hero-fruit",
-            desktop
-              ? {
-                  x: () => window.innerWidth * 0.23,
-                  y: () => -window.innerHeight * 0.2,
-                  scale: 1.2,
-                  duration: 0.4,
-                  ease: "sine.inOut",
-                }
-              : {
-                  y: () => -window.innerHeight * 0.37,
-                  scale: 1,
-                  duration: 0.4,
-                  ease: "sine.inOut",
-                },
-            0.45,
+            { x: 0, y: risen, scale: 1 },
+            {
+              x: () => rest().x,
+              y: () => rest().y,
+              scale: () => rest().scale,
+              duration: move.duration,
+              ease: "sine.inOut",
+              immediateRender: false,
+            },
+            move.at,
           )
-          .set(".hero-statement", { autoAlpha: 1 }, 0.5)
+          .set(".hero-statement", { autoAlpha: 1 }, wordsAt)
           .to(
             ".hero-statement span",
             {
@@ -101,8 +125,10 @@ export function Hero() {
               stagger: 0.02,
               ease: "sine.out",
             },
-            0.5,
-          );
+            wordsAt,
+          )
+          // A short rest at the end, before the page moves on.
+          .set({}, {}, 0.9);
       });
     },
     { scope: section },
@@ -110,7 +136,7 @@ export function Hero() {
 
   return (
     <section ref={section} className="relative motion-safe:h-[270svh]">
-      <div className="sticky top-0 h-svh min-h-[22rem] overflow-hidden">
+      <div className="hero-stage sticky top-0 h-svh min-h-[22rem] overflow-hidden">
         <div className={horizonFrame}>
           <Image
             src={dawnField.src}
@@ -178,8 +204,8 @@ export function Hero() {
         </div>
 
         <div className="hero-statement invisible absolute inset-0 motion-reduce:hidden">
-          <div className="shell flex h-full items-end pb-[9svh] lg:items-center lg:pb-0">
-            <Statement className="w-full lg:w-[48%]" />
+          <div className="shell flex h-full items-end pb-[clamp(3rem,calc((100svh-76vw-14rem)/3),9rem)] lg:items-center lg:pb-0 short:pb-[9svh]">
+            <Statement className="hero-words w-full lg:w-[48%]" />
           </div>
         </div>
       </div>

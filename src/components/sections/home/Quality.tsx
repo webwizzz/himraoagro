@@ -62,7 +62,7 @@ export function Quality() {
                 sizes="(min-width: 64rem) 55vw, 92vw"
                 className="aspect-4/3 lg:aspect-5/4"
               />
-              <div className="phone-center mt-6 grid gap-2 md:grid-cols-[1fr_1.2fr] md:items-baseline md:gap-6">
+              <div className="mt-6 grid gap-2 md:grid-cols-[1fr_1.2fr] md:items-baseline md:gap-6">
                 <h3 className="flex items-baseline gap-3 text-4xl leading-none type-display sm:text-5xl">
                   <span className="text-xl tracking-normal text-leaf-700">{index + 1}</span>
                   {step.title}
@@ -76,7 +76,7 @@ export function Quality() {
           ))}
         </ol>
 
-        <p className="max-w-[30ch] text-statement font-semibold tracking-[-0.02em] max-md:mx-auto max-md:text-center lg:col-span-7 lg:col-start-6">
+        <p className="max-w-[30ch] text-statement font-semibold tracking-[-0.02em] lg:col-span-7 lg:col-start-6">
           {quality.closing}
         </p>
       </div>

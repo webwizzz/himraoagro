@@ -11,10 +11,10 @@ export function Orchards() {
     <section className="bg-paper section-space">
       <div className="shell">
         <SectionHeading label={orchards.label} title={orchards.title} body={orchards.body} />
-        <p className="mt-8 text-lead font-semibold max-md:text-center">{orchards.lead}</p>
+        <p className="mt-8 text-lead font-semibold">{orchards.lead}</p>
         <ul className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-3 lg:-mt-44 lg:gap-x-8">
           {orchards.items.map((item, index) => (
-            <li key={item.title} className={cn("phone-center", steps[index])}>
+            <li key={item.title} className={cn("", steps[index])}>
               <RevealPhoto
                 photo={item.photo}
                 sizes="(min-width: 48rem) 30vw, 85vw"
@@ -27,7 +27,7 @@ export function Orchards() {
             </li>
           ))}
         </ul>
-        <p className="mt-16 max-w-[26ch] text-statement font-semibold tracking-[-0.02em] max-md:mx-auto max-md:text-center lg:mt-24">
+        <p className="mt-16 max-w-[26ch] text-statement font-semibold tracking-[-0.02em] lg:mt-24">
           {orchards.closing}
         </p>
       </div>

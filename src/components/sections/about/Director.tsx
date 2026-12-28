@@ -26,7 +26,7 @@ export function Director() {
               </div>
             )}
           </div>
-          <div className="phone-center lg:col-span-6 lg:col-start-7">
+          <div className="lg:col-span-6 lg:col-start-7">
             <SectionHeading label={director.label} title={director.title} />
             <p className="mt-10 max-w-[24ch] text-3xl leading-tight font-bold tracking-tight">
               {director.name}
@@ -42,7 +42,7 @@ export function Director() {
               key={person.name}
               className="grid gap-6 border-t border-leaf-200 py-10 lg:grid-cols-12 lg:gap-12 lg:py-14"
             >
-              <div className="phone-center lg:col-span-5">
+              <div className="lg:col-span-5">
                 <h3 className="max-w-[16ch] text-3xl leading-tight font-bold tracking-tight">
                   {person.name}
                 </h3>
@@ -58,7 +58,7 @@ export function Director() {
               <Paragraphs items={person.body} className="lg:col-span-6 lg:col-start-7" />
             </article>
           ))}
-          <div className="phone-center border-t border-leaf-200 pt-10 lg:pt-14">
+          <div className="border-t border-leaf-200 pt-10 lg:pt-14">
             <p className="max-w-[30ch] text-statement font-semibold tracking-[-0.02em] text-balance">
               {director.closing}
             </p>

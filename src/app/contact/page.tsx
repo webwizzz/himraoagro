@@ -49,7 +49,7 @@ export default function ContactPage() {
               className="object-cover"
             />
           </div>
-          <div className="phone-center lg:col-span-5 lg:col-start-8">
+          <div className="lg:col-span-5 lg:col-start-8">
             <SectionHeading label="Reach us" title="Prefer to talk?" />
             <dl className="mt-8 grid gap-5 text-lead">
               {[
@@ -60,10 +60,7 @@ export default function ContactPage() {
                 { term: "Address", value: contact.address },
                 { term: "Region", value: `${site.region}, India` },
               ].map(({ term, value }) => (
-                <div
-                  key={term}
-                  className="grid items-baseline gap-x-4 gap-y-1 md:grid-cols-[6rem_1fr]"
-                >
+                <div key={term} className="grid grid-cols-[6rem_1fr] items-baseline gap-4">
                   <dt className="text-leaf-950/70">{term}</dt>
                   <dd className="font-semibold">
                     <FactText value={value} />

@@ -67,7 +67,10 @@
   width: 100%;
   max-width: 90rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
+  padding-inline: 0.875rem;
+  @media (width >= 48rem) {
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
 }
 
 @utility section-space {
@@ -75,8 +78,8 @@
 }
 
 /*
- * On phones, centres the text, buttons and pictures directly inside. Meant for
- * headings and short copy: lists, forms and long reading stay left aligned.
+ * On phones, centres the text, buttons and pictures directly inside. Kept for
+ * the opening and the brand label: everything else reads better from the left.
  */
 @utility phone-center {
   @media (width < 48rem) {
