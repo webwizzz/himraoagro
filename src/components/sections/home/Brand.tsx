@@ -5,6 +5,7 @@ import { useRef } from "react";
 import sticker from "@/assets/brand/colonels-kinnow.webp";
 import { RevealText } from "@/components/motion/RevealText";
 import { ButtonLink } from "@/components/ui/Button";
+import { Points } from "@/components/ui/Points";
 import { brand } from "@/content/home";
 import { site } from "@/content/site";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
@@ -80,9 +81,20 @@ export function Brand() {
               <RevealText className="mt-5 max-w-[12ch] text-title type-display">
                 {brand.title}
               </RevealText>
-              <p className="mt-6 max-w-[44ch] text-lead text-paper/90">{brand.body}</p>
+              <p className="mt-6 max-w-[40ch] text-lead font-semibold">{brand.lead}</p>
+              {brand.body.map((text) => (
+                <p key={text} className="mt-4 max-w-[48ch] text-lead text-paper/90">
+                  {text}
+                </p>
+              ))}
+              <Points
+                title={brand.values.title}
+                items={brand.values.items}
+                listClassName="sm:grid-cols-2"
+                className="mt-8 [&_li>span]:bg-sun"
+              />
               <ButtonLink href="/contact" tone="paper" className="mt-9">
-                Order {site.brand}
+                {brand.cta}
               </ButtonLink>
             </div>
           </div>

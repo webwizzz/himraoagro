@@ -28,12 +28,13 @@ export function Hero() {
     () => {
       const media = gsap.matchMedia();
       media.add({ motion: MOTION_OK, desktop: DESKTOP }, ({ conditions }) => {
-        if (!conditions?.motion) {
-          kinnow.current?.setProgress(1);
-          return;
-        }
+        // Without motion the scene stays on its first frame.
+        if (!conditions?.motion) return;
         const { desktop } = conditions;
         const turn = { progress: 0 };
+
+        // Hidden up front, so no word can show before its turn.
+        gsap.set(".hero-statement span", { opacity: 0, y: 24 });
 
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
@@ -91,9 +92,8 @@ export function Hero() {
             0.45,
           )
           .set(".hero-statement", { autoAlpha: 1 }, 0.5)
-          .fromTo(
+          .to(
             ".hero-statement span",
-            { opacity: 0, y: 24 },
             {
               opacity: 1,
               y: 0,
@@ -137,15 +137,12 @@ export function Hero() {
           </h1>
         </div>
 
-        <div className="hero-fruit absolute top-[70svh] left-1/2 w-[min(76svh,112vw)] -translate-x-1/2 -translate-y-[50%] motion-reduce:-translate-y-[70%] lg:w-[min(80svh,56vw)] short:w-[48svh]">
+        <div className="hero-fruit absolute top-[70svh] left-1/2 w-[min(76svh,112vw)] -translate-x-1/2 -translate-y-[50%] lg:w-[min(80svh,56vw)] short:w-[48svh]">
           <KinnowSequence ref={kinnow} className="w-full" />
         </div>
 
         {/* The field again, cut at the horizon, so it covers the fruit until it has risen. */}
-        <div
-          aria-hidden
-          className="hero-field pointer-events-none absolute inset-0 motion-reduce:hidden"
-        >
+        <div aria-hidden className="hero-field pointer-events-none absolute inset-0">
           <div
             className={horizonFrame}
             style={{
@@ -163,15 +160,17 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-actions absolute inset-x-0 bottom-0 bg-linear-to-t from-leaf-950/85 via-leaf-950/50 to-transparent pt-28 pb-8 text-paper sm:pb-10">
+        <div className="hero-actions absolute inset-x-0 bottom-0 bg-linear-to-t from-leaf-950/85 via-leaf-950/65 to-transparent pt-28 pb-8 text-paper sm:pb-10">
           <div className="shell flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <p className="settle max-w-[32ch] text-lead font-medium">{hero.body}</p>
+            <p className="settle max-w-[46ch] text-lead font-medium max-sm:text-base short:text-base">
+              {hero.body}
+            </p>
             <div
               className="settle flex flex-wrap gap-3"
               style={{ "--i": 1 } as React.CSSProperties}
             >
               <ButtonLink href="/contact">Send a bulk enquiry</ButtonLink>
-              <ButtonLink href="/about" tone="paper" className="max-sm:hidden">
+              <ButtonLink href="/about" tone="paper" className="max-sm:hidden short:hidden">
                 Meet the farm
               </ButtonLink>
             </div>
@@ -196,12 +195,17 @@ export function Hero() {
 
 function Statement({ className }: { className: string }) {
   return (
-    <p className={`${className} text-[clamp(2rem,1.2rem+3.3vw,4.25rem)] leading-none type-display`}>
-      {hero.statement.split(" ").map((word, index) => (
-        <span key={index} className="inline-block whitespace-pre">
-          {word}{" "}
-        </span>
-      ))}
-    </p>
+    <div className={className}>
+      <p className="text-[clamp(2rem,1.2rem+3.3vw,4.25rem)] leading-none type-display">
+        {hero.statement.split(" ").map((word, index) => (
+          <span key={index} className="inline-block whitespace-pre">
+            {word}{" "}
+          </span>
+        ))}
+      </p>
+      <p className="mt-6 text-lead text-leaf-700">
+        <span className="inline-block font-semibold">{hero.motto}</span>
+      </p>
+    </div>
   );
 }

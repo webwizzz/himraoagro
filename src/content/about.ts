@@ -11,13 +11,13 @@ export const aboutHero = {
 
 export const story = {
   label: "Our story",
-  title: "It starts with the land.",
-  lead: "We are rooted in agriculture. Everything else we do, from grading to delivery, follows from growing good fruit.",
+  title: "Rooted in farming. Growing with trust.",
+  lead: "With our roots in the farming community of Village Fatuhi, Sri Ganganagar, Rajasthan, we combine agricultural experience with disciplined business management.",
   body: [
-    "Our orchards are in Sri Ganganagar, where the winters are cold and the fields are fertile. That is where our kinnow is cultivated, picked and prepared for market.",
+    "From cultivation and harvesting to grading, packaging and transportation, we remain closely involved in the journey of our produce.",
     "Today the fruit travels to wholesale mandis, distributors and institutional buyers, and carries our own label, Colonel’s Kinnow.",
   ],
-  photos: [photos.fruitDew, photos.farmTrack],
+  photos: [photos.fruitDew, photos.orchardFloor],
 } as const;
 
 export const values = {
@@ -50,7 +50,6 @@ export const director: {
   role: string;
   intro: string;
   profiles: Profile[];
-  journey: string[];
   closing: string;
   /** Save the portrait in src/assets/images, add it to images.ts and set it here. */
   portrait: (typeof photos)[keyof typeof photos] | null;
@@ -60,31 +59,27 @@ export const director: {
   name: "Mrs. Sunita Rao",
   role: `Director, ${site.legalName}`,
   intro:
-    "The story of Himrao Agro International is rooted in the agricultural heartland of Sri Ganganagar, Rajasthan, and in the vision of its Director, Mrs. Sunita Rao.",
+    "Himrao Agro International is led by its Director, Mrs. Sunita Rao, who brings together agricultural expertise and professional business management.",
   profiles: [
     {
       name: "Mrs. Sunita Rao",
       role: "Director",
       body: [
-        "As Director, Mrs. Sunita Rao leads the company. She oversees the orchard management and the entire post-harvest journey of the produce. From harvesting and sorting to quality inspection, grading, packaging and transportation, she ensures that every stage is carefully managed and that the Kinnows retain their quality and freshness until they reach the market.",
-        "Under her direction, the company builds relationships with wholesale mandis, institutional buyers and customers across India. Her vision is to take the finest produce from the orchards to wider markets under the brand Colonel’s Kinnow.",
+        "Mrs. Sunita Rao leads orchard and post-harvest operations. She oversees harvesting, sorting, quality inspection, packaging and transportation, ensuring careful attention at every stage of the produce journey.",
+        "Under her direction, the company builds relationships with wholesale mandis, institutional buyers and customers across India.",
       ],
     },
     {
-      name: "Colonel Jagdish Kumar (Retd.)",
-      role: "Retired Army officer and husband of Mrs. Sunita Rao",
+      name: "Colonel Jagdish Kumar Rao (Retd.)",
+      role: "Indian Army veteran and husband of Mrs. Sunita Rao",
       body: [
-        "Hailing from a farming family in Village Fatuhi, Sri Ganganagar, Colonel Jagdish Kumar has deep agricultural roots. After completing his schooling at Sainik School, Chittorgarh, and graduating from University Maharaja’s College, Jaipur, he joined the Indian Army and went on to serve the nation with honour and distinction for 31 years.",
-        "Following his retirement, he returned to his roots in Sri Ganganagar. Passionate about growing Kinnow, he supports his wife by helping on the farm, where he brings his family’s agricultural heritage and the discipline, planning and commitment of his years in the Army.",
+        "An Indian Army veteran and a farmer by heritage, Colonel Jagdish Kumar Rao comes from a farming family in Village Fatuhi, Sri Ganganagar. After completing his schooling at Sainik School, Chittorgarh, and graduating from University Maharaja’s College, Jaipur, he joined the Indian Army and went on to serve the nation with honour and distinction for 31 years.",
+        "Following his retirement, he returned to his roots in Sri Ganganagar. He supports his wife by helping on the farm, where he brings discipline and a commitment to excellence.",
       ],
     },
   ],
-  journey: [
-    "Mrs. Sunita Rao ensures that the produce leaving the orchards meets the standards and expectations of buyers.",
-    "Her work brings together the entire journey of agricultural produce—from nurturing the trees and harvesting the fruit to preparing, packaging and delivering it to markets across India.",
-  ],
   closing:
-    "With deep roots in the farming community of Sri Ganganagar and a commitment to quality, integrity and customer trust, she is building Himrao Agro International into a progressive agricultural enterprise.",
+    "She is building an agricultural enterprise founded on hard work, quality and long-term relationships.",
   portrait: null,
 };
 

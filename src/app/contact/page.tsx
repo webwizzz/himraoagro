@@ -33,6 +33,7 @@ export default function ContactPage() {
             ))}
           </h1>
           <p className="settle mt-6 max-w-[42ch] text-lead text-leaf-950/80">{contactPage.body}</p>
+          <p className="settle mt-4 max-w-[42ch] text-lead text-leaf-950/80">{contactPage.help}</p>
         </ContactScene>
       </section>
 
@@ -52,10 +53,12 @@ export default function ContactPage() {
             <SectionHeading label="Reach us" title="Prefer to talk?" />
             <dl className="mt-8 grid gap-5 text-lead">
               {[
+                { term: "Company", value: site.legalName },
+                { term: "Our brand", value: site.brand },
                 { term: "Phone", value: contact.phone },
                 { term: "Email", value: contact.email },
                 { term: "Address", value: contact.address },
-                { term: "Region", value: site.region },
+                { term: "Region", value: `${site.region}, India` },
               ].map(({ term, value }) => (
                 <div key={term} className="grid grid-cols-[6rem_1fr] items-baseline gap-4">
                   <dt className="text-leaf-950/70">{term}</dt>

@@ -51,9 +51,8 @@ export function Director() {
               <Paragraphs items={person.body} className="lg:col-span-6 lg:col-start-7" />
             </article>
           ))}
-          <div className="grid gap-10 border-t border-leaf-200 pt-10 lg:grid-cols-12 lg:gap-12 lg:pt-14">
-            <Paragraphs items={director.journey} className="lg:col-span-6" />
-            <p className="max-w-[34ch] text-2xl leading-snug font-semibold tracking-tight text-balance lg:col-span-5 lg:col-start-8">
+          <div className="border-t border-leaf-200 pt-10 lg:pt-14">
+            <p className="max-w-[30ch] text-statement font-semibold tracking-[-0.02em] text-balance">
               {director.closing}
             </p>
           </div>

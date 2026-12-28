@@ -31,9 +31,7 @@ export function Quality() {
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <SectionHeading label={quality.label} title={quality.title}>
-              {quality.body}
-            </SectionHeading>
+            <SectionHeading label={quality.label} title={quality.title} body={quality.body} />
             <ol aria-hidden className="mt-10 hidden lg:block">
               {quality.steps.map((step, index) => (
                 <li
@@ -69,11 +67,18 @@ export function Quality() {
                   <span className="text-xl tracking-normal text-leaf-700">{index + 1}</span>
                   {step.title}
                 </h3>
-                <p className="max-w-[40ch] text-lead text-leaf-950/80">{step.body}</p>
+                <div className="max-w-[40ch] text-lead">
+                  <p className="font-semibold">{step.lead}</p>
+                  <p className="mt-1.5 text-leaf-950/80">{step.body}</p>
+                </div>
               </div>
             </li>
           ))}
         </ol>
+
+        <p className="max-w-[30ch] text-statement font-semibold tracking-[-0.02em] lg:col-span-7 lg:col-start-6">
+          {quality.closing}
+        </p>
       </div>
     </section>
   );

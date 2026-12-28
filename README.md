@@ -29,8 +29,7 @@ Then open http://localhost:3000.
    - `src/content/site.ts`: phone number, email address, office or farm address
    - `src/content/about.ts`: farm size. The director's portrait is still missing too: set `portrait` in the same file
 2. **Replace the photos.** They are free Unsplash stock photos, not photos of this farm. Save your own over the file of the same name in `src/assets/images`, then update its description in `src/content/images.ts`.
-3. **Confirm the Mother Dairy mention** in `src/content/home.ts`. Check that they are happy to be named.
-4. **Set the environment variables** below.
+3. **Set the environment variables** below.
 
 ## Environment variables
 

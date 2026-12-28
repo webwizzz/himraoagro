@@ -1,18 +1,18 @@
-import type { ReactNode } from "react";
 import { RevealText } from "@/components/motion/RevealText";
 import { cn } from "@/lib/cn";
 
 type Props = {
   label: string;
   title: string;
-  children?: ReactNode;
+  /** One paragraph, or several. */
+  body?: string | readonly string[];
   className?: string;
   /** Use on dark backgrounds. */
   inverted?: boolean;
 };
 
-/** The opening of every section: small heading, title, then a short paragraph. */
-export function SectionHeading({ label, title, children, className, inverted }: Props) {
+/** The opening of every section: small heading, title, then the text. */
+export function SectionHeading({ label, title, body = [], className, inverted }: Props) {
   return (
     <div className={cn("flex flex-col items-start", className)}>
       <p
@@ -25,16 +25,18 @@ export function SectionHeading({ label, title, children, className, inverted }: 
         {label}
       </p>
       <RevealText className="mt-5 max-w-[16ch] text-title type-display">{title}</RevealText>
-      {children && (
+      {[body].flat().map((text, index) => (
         <p
+          key={text}
           className={cn(
-            "mt-6 max-w-[46ch] text-lead",
+            "max-w-[46ch] text-lead",
+            index === 0 ? "mt-6" : "mt-4",
             inverted ? "text-leaf-200" : "text-leaf-950/80",
           )}
         >
-          {children}
+          {text}
         </p>
-      )}
+      ))}
     </div>
   );
 }

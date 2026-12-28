@@ -9,9 +9,8 @@ export function Values() {
           label={values.label}
           title={values.title}
           className="lg:col-span-6 [&>p]:text-leaf-950 [&>p>span]:bg-leaf-950"
-        >
-          {values.body}
-        </SectionHeading>
+          body={values.body}
+        />
         <dl className="lg:col-span-6">
           {values.items.map((item) => (
             <div

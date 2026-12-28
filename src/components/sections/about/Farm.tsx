@@ -7,9 +7,7 @@ export function Farm() {
   return (
     <section className="bg-leaf-900 section-space text-paper">
       <div className="shell">
-        <SectionHeading label={farm.label} title={farm.title} inverted>
-          {farm.body}
-        </SectionHeading>
+        <SectionHeading label={farm.label} title={farm.title} inverted body={farm.body} />
         <RevealPhoto
           photo={farm.photo}
           sizes="(min-width: 90rem) 82rem, 92vw"

@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="relative -mt-px bg-leaf-950 text-paper">
       <div className="shell pt-20 pb-10 sm:pt-28">
         <RevealText as="p" className="max-w-[15ch] text-display type-display">
-          Grown with care. Delivered with trust.
+          {site.motto}
         </RevealText>
 
         <div className="mt-16 grid gap-12 sm:mt-24 lg:grid-cols-12 lg:items-end">
@@ -58,7 +58,9 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-2 border-t border-paper/15 pt-6 text-leaf-200 sm:flex-row sm:justify-between">
           <p>© {site.legalName}</p>
-          <p>Driven by agriculture. Committed to quality.</p>
+          <p>
+            {site.brand}. {site.brandMotto}
+          </p>
         </div>
       </div>
     </footer>

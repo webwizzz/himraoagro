@@ -5,7 +5,9 @@ export const site = {
   legalName: "Himrao Agro International Pvt. Ltd.",
   brand: "Colonel’s Kinnow",
   region: "Sri Ganganagar, Rajasthan",
-  tagline: "From the fertile plains of North Rajasthan to markets across India",
+  tagline: "From our orchards to markets across India",
+  motto: "Rooted in farming. Growing with trust.",
+  brandMotto: "Farm fresh. Premium quality.",
   description:
     "Himrao Agro International grows kinnow in Sri Ganganagar, Rajasthan, and supplies it in bulk to wholesale mandis, distributors and institutional buyers across India.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

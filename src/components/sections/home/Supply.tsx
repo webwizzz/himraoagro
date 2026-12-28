@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { ButtonLink } from "@/components/ui/Button";
+import { Points } from "@/components/ui/Points";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { supply } from "@/content/home";
 import { cn } from "@/lib/cn";
@@ -13,9 +15,7 @@ export function Supply() {
   return (
     <section className="bg-leaf-900 section-space text-paper">
       <div className="shell">
-        <SectionHeading label={supply.label} title={supply.title} inverted>
-          {supply.body}
-        </SectionHeading>
+        <SectionHeading label={supply.label} title={supply.title} inverted body={supply.body} />
 
         <div className="mt-12 grid gap-8 lg:mt-20 lg:grid-cols-12 lg:gap-12">
           <div className="relative aspect-4/3 overflow-hidden rounded-3xl bg-leaf-950 lg:col-span-6 lg:aspect-auto lg:min-h-[34rem]">
@@ -80,6 +80,21 @@ export function Supply() {
               );
             })}
           </ul>
+        </div>
+
+        <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <Points
+            title={supply.focus.title}
+            items={supply.focus.items}
+            listClassName="sm:grid-cols-2"
+            className="lg:col-span-7"
+          />
+          <div className="lg:col-span-5 lg:justify-self-end">
+            <p className="max-w-[32ch] text-lead text-leaf-200">{supply.note}</p>
+            <ButtonLink href="/contact?buyer=wholesaler" className="mt-6">
+              {supply.cta}
+            </ButtonLink>
+          </div>
         </div>
       </div>
     </section>

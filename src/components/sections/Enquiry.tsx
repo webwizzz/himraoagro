@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/Button";
+import { Points } from "@/components/ui/Points";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buyerTypes } from "@/content/contact";
 import { enquiry } from "@/content/home";
@@ -20,14 +22,17 @@ export function Enquiry() {
         <div className="absolute inset-0 bg-linear-to-t from-leaf-950 via-leaf-950/75 via-35% to-transparent to-72% lg:from-8% lg:via-leaf-950/70 lg:via-45% lg:to-90%" />
       </div>
       <div className="shell grid gap-12 pt-80 pb-20 lg:grid-cols-12 lg:items-end lg:pt-96 lg:pb-28">
-        <SectionHeading
-          label={enquiry.label}
-          title={enquiry.title}
-          inverted
-          className="lg:col-span-6"
-        >
-          {enquiry.body}
-        </SectionHeading>
+        <div className="lg:col-span-6">
+          <SectionHeading
+            label={enquiry.label}
+            title={enquiry.title}
+            inverted
+            body={enquiry.body}
+          />
+          <ButtonLink href="/contact" className="mt-9">
+            {enquiry.cta}
+          </ButtonLink>
+        </div>
         <div className="lg:col-span-6">
           <p className="mb-4 text-lead font-semibold">I am a</p>
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -54,6 +59,12 @@ export function Enquiry() {
               </li>
             ))}
           </ul>
+          <Points
+            title={enquiry.welcome.title}
+            items={enquiry.welcome.items}
+            listClassName="sm:grid-cols-2"
+            className="mt-10"
+          />
         </div>
       </div>
     </section>

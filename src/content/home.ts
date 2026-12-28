@@ -2,46 +2,57 @@ import { photos } from "./images";
 
 export const hero = {
   title: ["Every great fruit", "has a story."],
-  body: "We grow kinnow in Sri Ganganagar and supply it in bulk to buyers across India.",
-  statement:
-    "Ours begins under the winter sun, in the fertile fields of Sri\u00a0Ganganagar, Rajasthan.",
+  body: "At Himrao Agro International, we grow and supply quality kinnows, bringing the freshness of our orchards to wholesale markets and buyers across India.",
+  statement: "Ours begins in the fertile fields of Sri\u00a0Ganganagar, Rajasthan.",
+  motto: "Rooted in farming. Driven by quality. Committed to trust.",
 } as const;
 
 export const intro = {
   label: "Who we are",
   title: "From the farm to the marketplace.",
+  body: "Himrao Agro International Pvt. Ltd. is built on a simple belief: quality agricultural products deserve careful cultivation, professional handling and reliable market connections.",
   statement:
-    "Our vision is to bring quality agricultural products from the farm to the marketplace with care, commitment and integrity.",
+    "Our vision is to bring quality agricultural produce from our orchards to the marketplace with care, commitment and integrity.",
+  promise: { label: "Our promise", text: "Quality from the farm. Trust at every step." },
+  cta: "Read our story",
   photo: photos.orchardRows,
 } as const;
 
 export const orchards = {
   label: "Our orchards",
-  title: "Rooted in agriculture.",
-  body: "Good kinnow comes from good habits on the farm. These are the three we hold on to.",
+  title: "Rooted in agriculture. Driven by quality.",
+  body: [
+    "Our journey begins in the fertile orchards of Sri Ganganagar, Rajasthan.",
+    "We believe that great fruit begins with good farming practices. From orchard management to harvesting, every stage receives attention and care.",
+  ],
+  lead: "Our focus rests on three principles:",
   items: [
     {
       title: "Quality cultivation",
-      body: "The quality of the fruit is decided on the tree, so that is where most of our work goes.",
+      body: "Careful orchard management and responsible agricultural practices to nurture healthy trees and quality produce.",
       photo: photos.branchTall,
     },
     {
-      title: "Responsible farming",
-      body: "We follow responsible farming practices and look after the land the fruit comes from.",
-      photo: photos.orchardFloor,
+      title: "Careful harvesting",
+      body: "Harvesting with attention to maturity, freshness and the condition of the fruit.",
+      photo: photos.hands,
     },
     {
       title: "Reliable connections",
-      body: "We build steady links between growers, markets and the people who eat the fruit.",
-      photo: photos.hands,
+      body: "Building lasting relationships between farms, wholesale markets and the people who bring fresh produce to consumers.",
+      photo: photos.farmTrack,
     },
   ],
+  closing: "Good fruit begins on the tree. Quality continues throughout its journey.",
 } as const;
 
 export const supply = {
   label: "Wholesale supply",
   title: "From our orchards to wholesale mandis.",
-  body: "We are committed to dependable sourcing, consistent supply and professional order management. We take bulk orders only.",
+  body: [
+    "We are committed to dependable sourcing, quality-focused handling and professional order management.",
+    "Himrao Agro International supplies fresh kinnows in bulk to wholesale mandis, distributors, traders and institutional buyers across India.",
+  ],
   buyers: [
     {
       title: "Wholesale mandis",
@@ -49,56 +60,96 @@ export const supply = {
       photo: photos.mandi,
     },
     {
-      title: "Distributors",
-      body: "Consistent supply for distributors serving their own cities and regions.",
+      title: "Distributors and traders",
+      body: "Dependable supply for businesses serving their own cities and regions.",
       photo: photos.crates,
     },
     {
       title: "Institutional buyers",
-      body: "Planned orders for large buyers. Our kinnow already goes to names like Mother Dairy.",
+      body: "Planned bulk orders, sorted and packed to the buyer’s needs.",
       photo: photos.sorting,
     },
   ],
+  focus: {
+    title: "Our business focuses on:",
+    items: [
+      "Dependable product sourcing",
+      "Consistent quality and grading",
+      "Buyer-specific sorting and packaging",
+      "Organised order management",
+      "Coordinated transportation and dispatch",
+    ],
+  },
+  note: "We currently specialise in bulk orders and business-to-business supply.",
+  cta: "Enquire for wholesale supply",
 } as const;
 
 export const brand = {
-  label: "Our brand",
+  label: "Our flagship brand",
   title: "Introducing Colonel’s Kinnow.",
-  body: "A premium kinnow brand from Himrao Agro International. Grown in the fertile orchards of Sri Ganganagar, every fruit reflects our commitment to quality, freshness and careful cultivation.",
+  lead: "A premium kinnow brand from Himrao Agro International.",
+  body: [
+    "Grown in the fertile orchards of Sri Ganganagar, Rajasthan, Colonel’s Kinnow represents our commitment to farm-fresh produce, careful cultivation and quality-conscious handling.",
+    "Every fruit reflects the care invested in its journey from the orchard to the marketplace.",
+  ],
+  values: {
+    title: "Our brand stands for:",
+    items: [
+      "Farm-fresh produce",
+      "Carefully selected fruit",
+      "Quality-conscious grading",
+      "Professional packaging",
+      "Dependable bulk supply",
+    ],
+  },
+  cta: "Order Colonel’s Kinnow",
 } as const;
 
 export const quality = {
-  label: "Quality",
+  label: "Our quality process",
   title: "From orchard to packaging, every step counts.",
-  body: "Careful harvesting, quality grading and professional packing bring the best of our farm to our customers.",
+  body: [
+    "Quality is not achieved in a single step. It is built through attention and care at every stage.",
+    "From harvesting to final packaging, we focus on bringing the best of our orchards to our customers.",
+  ],
   steps: [
     {
       title: "Harvesting",
-      body: "Fruit is picked with care, so it leaves the tree without bruising.",
+      lead: "Care begins at the tree.",
+      body: "Kinnows are harvested carefully, with attention to fruit maturity and handling, helping minimise bruising and preserve their natural freshness.",
       photo: photos.picking,
     },
     {
       title: "Grading",
-      body: "Fruit is graded for quality, so each lot is even.",
+      lead: "Quality deserves attention.",
+      body: "Fruit is graded according to size, appearance and quality parameters to create uniform lots that meet buyer requirements.",
       photo: photos.grading,
     },
     {
       title: "Sorting",
-      body: "Lots are sorted to match what each buyer has ordered.",
+      lead: "The right fruit for every order.",
+      body: "Fruit is sorted and segregated to match customer specifications, ensuring organised and consistent consignments.",
       photo: photos.sorting,
     },
     {
       title: "Packing",
-      body: "Fruit is packed professionally, ready for the road to market.",
+      lead: "Prepared with care. Ready for the market.",
+      body: "Selected fruit is professionally packed in suitable packaging to protect it during handling, storage and transportation.",
       photo: photos.packing,
     },
   ],
+  closing:
+    "Our objective is simple: every consignment should reflect the standards of Colonel’s Kinnow.",
 } as const;
 
 export const future = {
   label: "What comes next",
   title: "Kinnow today. More fruits to come.",
-  body: "Kinnow is the one fruit we sell right now. We plan to add more from the same farm, and we would like to hear what buyers need.",
+  body: [
+    "Kinnow is our flagship produce today, and the beginning of a larger agricultural vision.",
+    "As we grow, we plan to expand our portfolio with more quality agricultural products from the same farming region.",
+    "We believe in growing with our customers and understanding the changing needs of the marketplace. We would also like to hear from buyers about the fruits and agricultural products they source.",
+  ],
   cta: "Tell us what you buy",
   photo: photos.branchWide,
 } as const;
@@ -106,6 +157,22 @@ export const future = {
 export const enquiry = {
   label: "Business enquiries",
   title: "Let’s supply your market.",
-  body: "Whether you are a wholesaler, distributor, retailer or institutional buyer, we welcome business partnerships across India.",
+  body: [
+    "Whether you are a wholesaler, distributor, retailer or institutional buyer, we welcome business partnerships across India.",
+    "At Himrao Agro International, we value long-term relationships built on quality, transparent communication and dependable supply.",
+    "Looking for fresh kinnows in bulk? Let’s discuss your requirements and explore how we can work together.",
+  ],
+  welcome: {
+    title: "We welcome enquiries from:",
+    items: [
+      "Wholesale fruit traders",
+      "Fruit distributors",
+      "Retail chains",
+      "Institutional buyers",
+      "Organised fruit businesses",
+      "Agricultural produce procurement companies",
+    ],
+  },
+  cta: "Send a business enquiry",
   photo: photos.sunset,
 } as const;

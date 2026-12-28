@@ -10,9 +10,8 @@ export function Orchards() {
   return (
     <section className="bg-paper section-space">
       <div className="shell">
-        <SectionHeading label={orchards.label} title={orchards.title}>
-          {orchards.body}
-        </SectionHeading>
+        <SectionHeading label={orchards.label} title={orchards.title} body={orchards.body} />
+        <p className="mt-8 text-lead font-semibold">{orchards.lead}</p>
         <ul className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-3 lg:-mt-44 lg:gap-x-8">
           {orchards.items.map((item, index) => (
             <li key={item.title} className={cn("max-md:odd:pr-8 max-md:even:pl-8", steps[index])}>
@@ -28,6 +27,9 @@ export function Orchards() {
             </li>
           ))}
         </ul>
+        <p className="mt-16 max-w-[26ch] text-statement font-semibold tracking-[-0.02em] lg:mt-24">
+          {orchards.closing}
+        </p>
       </div>
     </section>
   );
