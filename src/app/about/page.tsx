@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Enquiry } from "@/components/sections/Enquiry";
 import { AboutHero } from "@/components/sections/about/AboutHero";
-import { Director } from "@/components/sections/about/Director";
+import { Directors } from "@/components/sections/about/Directors";
 import { Farm } from "@/components/sections/about/Farm";
 import { Location } from "@/components/sections/about/Location";
 import { Story } from "@/components/sections/about/Story";
@@ -11,7 +11,7 @@ import { Values } from "@/components/sections/about/Values";
 export const metadata: Metadata = {
   title: "About the farm",
   description:
-    "The story of Himrao Agro International: our director, our kinnow orchards and our home in Sri Ganganagar, Rajasthan.",
+    "The story of Himrao Agro International: our directors, our kinnow orchards and our home in Sri Ganganagar, Rajasthan.",
   alternates: { canonical: "/about" },
 };
 
@@ -21,7 +21,7 @@ export default function AboutPage() {
       <AboutHero />
       <Story />
       <Values />
-      <Director />
+      <Directors />
       <Farm />
       <Location />
       <Enquiry />
