@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Himrao Agro International
 
-## Getting Started
+The website of Himrao Agro International Pvt. Ltd., a farm business from Sri Ganganagar, Rajasthan, and its brand Colonel's Kinnow. Three pages: Home, About and Contact.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 and GSAP.
+
+## Run it
+
+You need Node 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command          | What it does                           |
+| ---------------- | -------------------------------------- |
+| `npm run dev`    | Development server                     |
+| `npm run build`  | Production build                       |
+| `npm start`      | Serves the production build            |
+| `npm run check`  | Types, lint and formatting, all in one |
+| `npm run format` | Formats the code                       |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Before going live
 
-## Learn More
+1. **Fill in the missing facts.** Details the farm has not confirmed show on the site as dashed tags. Each one is a `todo("...")` in the content files. Replace the whole call with plain text.
+   - `src/content/site.ts`: phone number, email address, office or farm address
+   - `src/content/about.ts`: director's name and background, how the farm began, farm size
+2. **Replace the photos.** They are free Unsplash stock photos, not photos of this farm. Save your own over the file of the same name in `src/assets/images`, then update its description in `src/content/images.ts`.
+3. **Confirm the Mother Dairy mention** in `src/content/home.ts`. Check that they are happy to be named.
+4. **Set the environment variables** below.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy `.env.example` to `.env.local`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Name                   | Purpose                                                                  |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL` | The site's public address, used for the sitemap and share links          |
+| `ENQUIRY_WEBHOOK_URL`  | Where contact form enquiries are sent as JSON (n8n, Zapier, Make, a CRM) |
 
-## Deploy on Vercel
+Without `ENQUIRY_WEBHOOK_URL`, enquiries print to the terminal in development. In production the form shows an error instead of losing the enquiry silently.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Where things are
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/          Routes, metadata, sitemap, robots, global styles
+  content/      All text, facts and photo descriptions
+  components/
+    layout/     Header, footer, smooth scrolling, page transition
+    sections/   One file per page section: home, about, contact
+    motion/     Reusable animations
+    ui/         Buttons, headings, form fields
+  hooks/
+  lib/          GSAP setup, enquiry validation and delivery
+  assets/       Logos and photos
+public/
+  sequence/     The 60 frames of the turning kinnow, in two sizes
+scripts/
+  pack-sequence.mjs   Turns rendered PNG frames into public/sequence
+```
+
+To change wording, edit `src/content`. No component needs touching.
+
+## Motion
+
+The turning kinnow at the top of the home page is the one big animation. Its frames load after the page itself. Everything else is a light reveal on scroll. Visitors whose device asks for reduced motion get a still version.
