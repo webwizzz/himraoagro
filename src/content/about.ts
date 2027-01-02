@@ -6,7 +6,7 @@ export const aboutHero = {
   label: "About us",
   title: ["Grown in Rajasthan,", "sold across India."],
   body: "Himrao Agro International is a farm business from the fertile plains of North Rajasthan.",
-  photo: photos.orchardEvening,
+  photo: photos.kinnowWide,
 } as const;
 
 export const story = {
@@ -17,7 +17,7 @@ export const story = {
     "From cultivation and harvesting to grading, packaging and transportation, we remain closely involved in the journey of our produce.",
     "Today the fruit travels to wholesale mandis, distributors and institutional buyers, and carries our own label, Colonel’s Kinnow.",
   ],
-  photos: [photos.farmRows, photos.orchardFloor],
+  photos: [photos.farmRows, photos.kinnowRow],
 } as const;
 
 export const values = {
@@ -99,7 +99,7 @@ export const farm: {
   label: "Our farm",
   title: "Our own orchards, planted with kinnow.",
   body: "We grow on our own farm, so we know where every load comes from. For now it is all kinnow, with more fruits planned.",
-  photo: photos.orchardFruit,
+  photo: photos.kinnowLow,
   facts: [
     { label: "Growing now", value: "Kinnow" },
     { label: "Our brand", value: site.brand },

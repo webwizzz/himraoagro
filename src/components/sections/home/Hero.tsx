@@ -9,16 +9,15 @@ import { photos } from "@/content/images";
 import { DESKTOP, gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 /**
- * The photo's horizon sits 53% down the picture. The frame below pins that line
- * to 70% of the screen at every size, so the kinnow always rises from behind it.
+ * The leaf line sits half way down the picture. The frame below puts that line at
+ * about 70% of the screen at every size, so the kinnow always rises from behind it.
  */
-const horizonFrame =
-  "absolute top-[70svh] left-1/2 aspect-[2200/1290] h-[max(134svh,59vw)] -translate-x-1/2 -translate-y-[53%]";
+const orchardFrame = "absolute inset-x-0 bottom-0 h-[62svh]";
 
-const { dawnField } = photos;
+const { heroOrchard, heroBranches } = photos;
 
-/** Asks for less than the frame's true width. The photo is soft fog, so nobody can tell. */
-const dawnSizes = "(min-width: 64rem) 110vw, 90vh";
+/** On tall screens the picture is as high as its frame, so it is wider than the screen. */
+const orchardSizes = "(min-aspect-ratio: 5/7) 100vw, 72vh";
 
 /** Where the kinnow sits inside its square frames, as shares of the frame's width. */
 const ART = { height: 0.67, width: 0.81, centreX: 0.525, centreY: 0.435 };
@@ -90,7 +89,7 @@ export function Hero() {
         // Both moves state where they start, so measuring the page again part way
         // through a scroll cannot change it.
         timeline
-          // Sunrise: up from behind the field.
+          // Sunrise: up from behind the trees.
           .fromTo(
             ".hero-fruit",
             { x: 0, y: 0, scale: 1 },
@@ -99,9 +98,9 @@ export function Hero() {
           )
           .to(".hero-title", { yPercent: -40, autoAlpha: 0, duration: 0.26, ease: "sine.in" }, 0.08)
           .to(".hero-actions", { autoAlpha: 0, duration: 0.16 }, 0.12)
-          // Fog rolls in over the field and becomes the page.
+          // Fog rolls in over the orchard and becomes the page.
           .to(".hero-fog", { opacity: 1, duration: 0.3 }, 0.32)
-          .to(".hero-field", { opacity: 0, duration: 0.22 }, 0.3)
+          .to(".hero-branches", { opacity: 0, duration: 0.22 }, 0.3)
           .fromTo(
             ".hero-fruit",
             { x: 0, y: risen, scale: 1 },
@@ -137,20 +136,21 @@ export function Hero() {
   return (
     <section ref={section} className="relative motion-safe:h-[270svh]">
       <div className="hero-stage sticky top-0 h-svh min-h-[22rem] overflow-hidden">
-        <div className={horizonFrame}>
+        {/* Early sun behind the trees, then the trees themselves, fading up into winter fog. */}
+        <div className="absolute inset-0 bg-radial-[60%_45%_at_50%_62%] from-sun/45 to-transparent" />
+        <div
+          className={`${orchardFrame} mask-[linear-gradient(to_top,black_48%,rgb(0_0_0/0.45)_72%,rgb(0_0_0/0.12)_90%,transparent)]`}
+        >
           <Image
-            src={dawnField.src}
-            alt={dawnField.alt}
+            src={heroOrchard.src}
+            alt={heroOrchard.alt}
             fill
             preload
             fetchPriority="high"
-            placeholder="blur"
-            sizes={dawnSizes}
+            sizes={orchardSizes}
             className="object-cover"
           />
         </div>
-        {/* Winter fog at the top keeps the headline readable. */}
-        <div className="absolute inset-0 bg-linear-to-b from-mist from-25% via-mist/70 via-50% to-transparent to-72%" />
         <div className="hero-fog absolute inset-0 bg-mist opacity-0" />
 
         <div className="hero-title absolute inset-x-0 top-[clamp(5.5rem,15svh,9.5rem)]">
@@ -167,26 +167,21 @@ export function Hero() {
           <KinnowSequence ref={kinnow} className="w-full" />
         </div>
 
-        {/* The field again, cut at the horizon, so it covers the fruit until it has risen. */}
-        <div aria-hidden className="hero-field pointer-events-none absolute inset-0">
-          <div
-            className={horizonFrame}
-            style={{
-              maskImage: "linear-gradient(to bottom, transparent 53%, black 56.5%)",
-            }}
-          >
+        {/* The nearest branches again, cut out along the leaves, so they cover the fruit until it has risen. */}
+        <div aria-hidden className="hero-branches pointer-events-none absolute inset-0">
+          <div className={orchardFrame}>
             <Image
-              src={dawnField.src}
+              src={heroBranches.src}
               alt=""
               fill
               loading="eager"
-              sizes={dawnSizes}
+              sizes={orchardSizes}
               className="object-cover"
             />
           </div>
         </div>
 
-        <div className="hero-actions absolute inset-x-0 bottom-0 bg-linear-to-t from-leaf-950/85 via-leaf-950/65 to-transparent pt-28 pb-8 text-paper sm:pb-10">
+        <div className="hero-actions absolute inset-x-0 bottom-0 bg-linear-to-t from-leaf-950/90 via-leaf-950/75 to-transparent pt-28 pb-8 text-paper max-md:via-65% sm:pb-10">
           <div className="shell phone-center flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <p className="settle max-w-[46ch] text-lead font-medium max-sm:text-base short:text-base">
               {hero.body}

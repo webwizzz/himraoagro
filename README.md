@@ -28,7 +28,7 @@ Then open http://localhost:3000.
 1. **Fill in the missing facts.** Details the farm has not confirmed show on the site as dashed tags. Each one is a `todo("...")` in the content files. Replace the whole call with plain text.
    - `src/content/site.ts`: phone number, email address, office or farm address
    - `src/content/about.ts`: farm size. The director's portrait is still missing too: set `portrait` in the same file
-2. **Replace the photos.** Most are free Unsplash stock photos, not photos of this farm. The ones taken on the farm are grouped first in `src/content/images.ts`. Save your own over the file of the same name in `src/assets/images`, then update its description in `src/content/images.ts`.
+2. **Replace the last stock photos.** The wholesale supply and quality process sections on the home page use free Unsplash photos, grouped as stock in `src/content/images.ts`. Save the farm's own over the file of the same name in `src/assets/images`, as WebP, and update the description.
 3. **Set the environment variables** below.
 
 ## Environment variables
@@ -57,6 +57,7 @@ src/
   lib/          GSAP setup, enquiry validation and delivery
   assets/       Logos and photos
 public/
+  film/         Short silent clips from the orchard (H.264, 576x1024)
   sequence/     The 60 frames of the turning kinnow, in two sizes
 scripts/
   pack-sequence.mjs   Turns rendered PNG frames into public/sequence

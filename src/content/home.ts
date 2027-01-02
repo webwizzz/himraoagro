@@ -15,7 +15,7 @@ export const intro = {
     "Our vision is to bring quality agricultural produce from our orchards to the marketplace with care, commitment and integrity.",
   promise: { label: "Our promise", text: "Quality from the farm. Trust at every step." },
   cta: "Read our story",
-  photo: photos.orchardRows,
+  photo: photos.kinnowRow,
 } as const;
 
 export const orchards = {
@@ -30,20 +30,46 @@ export const orchards = {
     {
       title: "Quality cultivation",
       body: "Careful orchard management and responsible agricultural practices to nurture healthy trees and quality produce.",
-      photo: photos.farmTree,
+      photo: photos.greenTree,
     },
     {
       title: "Careful harvesting",
       body: "Harvesting with attention to maturity, freshness and the condition of the fruit.",
-      photo: photos.hands,
+      photo: photos.colonelReach,
     },
     {
       title: "Reliable connections",
       body: "Building lasting relationships between farms, wholesale markets and the people who bring fresh produce to consumers.",
-      photo: photos.farmTrack,
+      photo: photos.colonelPath,
     },
   ],
   closing: "Good fruit begins on the tree. Quality continues throughout its journey.",
+} as const;
+
+export const film = {
+  label: "On the farm",
+  title: "See the orchard for yourself.",
+  body: "Three short clips from our own trees, from young green fruit to kinnow ready for picking.",
+  clips: [
+    {
+      src: "/film/growing.mp4",
+      title: "Green on the tree",
+      body: "Early in the season, the fruit fills out in the shade of its leaves.",
+      poster: photos.filmGrowing,
+    },
+    {
+      src: "/film/tending.mp4",
+      title: "Checked by hand",
+      body: "The crop is looked over on the tree, one branch at a time.",
+      poster: photos.filmTending,
+    },
+    {
+      src: "/film/ripe.mp4",
+      title: "Ripe and ready",
+      body: "The skin turns deep orange and the picking can begin.",
+      poster: photos.filmRipe,
+    },
+  ],
 } as const;
 
 export const supply = {
@@ -151,7 +177,7 @@ export const future = {
     "We believe in growing with our customers and understanding the changing needs of the marketplace. We would also like to hear from buyers about the fruits and agricultural products they source.",
   ],
   cta: "Tell us what you buy",
-  photo: photos.branchWide,
+  photo: photos.greenHand,
 } as const;
 
 export const enquiry = {
@@ -174,5 +200,5 @@ export const enquiry = {
     ],
   },
   cta: "Send a business enquiry",
-  photo: photos.sunset,
+  photo: photos.kinnowShade,
 } as const;

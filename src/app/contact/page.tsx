@@ -41,8 +41,8 @@ export default function ContactPage() {
         <div className="shell grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="relative aspect-4/3 overflow-hidden rounded-3xl lg:col-span-6">
             <Image
-              src={photos.fogTree.src}
-              alt={photos.fogTree.alt}
+              src={photos.kinnowCluster.src}
+              alt={photos.kinnowCluster.alt}
               fill
               sizes="(min-width: 64rem) 46vw, 92vw"
               placeholder="blur"

@@ -1,6 +1,7 @@
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Enquiry } from "@/components/sections/Enquiry";
 import { Brand } from "@/components/sections/home/Brand";
+import { Film } from "@/components/sections/home/Film";
 import { Future } from "@/components/sections/home/Future";
 import { Hero } from "@/components/sections/home/Hero";
 import { Intro } from "@/components/sections/home/Intro";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Hero />
       <Intro />
       <Orchards />
+      <Film />
       <Supply />
       <Brand />
       <Quality />
